@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useState, ReactNode } from 'react'
 
 interface TabsContextValue {
   value: string
@@ -8,14 +8,14 @@ interface TabsContextValue {
 const TabsContext = createContext<TabsContextValue>({ value: '', onChange: () => {} })
 
 interface TabsProps {
-  defaultValue: string
+  defaultValue?: string
   value?: string
   onValueChange?: (v: string) => void
-  children: React.ReactNode
+  children: ReactNode
   className?: string
 }
 
-export function Tabs({ defaultValue, value, onValueChange, children, className = '' }: TabsProps) {
+export function Tabs({ defaultValue = '', value, onValueChange, children, className = '' }: TabsProps) {
   const [internal, setInternal] = useState(defaultValue)
   const controlled = value !== undefined
   const current = controlled ? value! : internal
@@ -30,7 +30,7 @@ export function Tabs({ defaultValue, value, onValueChange, children, className =
   )
 }
 
-export function TabsList({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+export function TabsList({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div className={`inline-flex items-center bg-gray-100 rounded-lg p-1 gap-1 ${className}`}>
       {children}
@@ -38,7 +38,7 @@ export function TabsList({ children, className = '' }: { children: React.ReactNo
   )
 }
 
-export function TabsTrigger({ value, children, className = '' }: { value: string; children: React.ReactNode; className?: string }) {
+export function TabsTrigger({ value, children, className = '' }: { value: string; children: ReactNode; className?: string }) {
   const ctx = useContext(TabsContext)
   const active = ctx.value === value
   return (
@@ -55,7 +55,7 @@ export function TabsTrigger({ value, children, className = '' }: { value: string
   )
 }
 
-export function TabsContent({ value, children, className = '' }: { value: string; children: React.ReactNode; className?: string }) {
+export function TabsContent({ value, children, className = '' }: { value: string; children: ReactNode; className?: string }) {
   const ctx = useContext(TabsContext)
   if (ctx.value !== value) return null
   return <div className={className}>{children}</div>

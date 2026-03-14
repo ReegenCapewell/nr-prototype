@@ -1,11 +1,11 @@
-import { useEffect } from 'react'
+import { useEffect, ReactNode } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
 
 interface SheetProps {
   open: boolean
   onClose: () => void
-  children: React.ReactNode
+  children: ReactNode
 }
 
 export default function Sheet({ open, onClose, children }: SheetProps) {

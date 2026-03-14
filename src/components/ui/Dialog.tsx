@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, ReactNode } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
 
 interface DialogProps {
   open: boolean
   onClose: () => void
-  children: React.ReactNode
+  children: ReactNode
   className?: string
 }
 

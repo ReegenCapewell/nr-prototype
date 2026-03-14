@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, ReactNode } from 'react'
 import { Outlet, NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, BookOpen, Instagram, Twitter, Facebook } from 'lucide-react'
@@ -117,7 +117,7 @@ function Footer() {
   )
 }
 
-function PageTransition({ children }: { children: React.ReactNode }) {
+function PageTransition({ children }: { children: ReactNode }) {
   const location = useLocation()
   return (
     <AnimatePresence mode="wait">
@@ -135,7 +135,6 @@ function PageTransition({ children }: { children: React.ReactNode }) {
 }
 
 export default function Layout() {
-  const location = useLocation()
   return (
     <div className="min-h-screen bg-[#F8F7FA] flex flex-col">
       <Navbar />
